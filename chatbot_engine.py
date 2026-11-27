@@ -406,7 +406,17 @@ def run_chat_turn(history, user_message, page_context=None):
 
     got_final_answer = False
     for _ in range(_MAX_TOOL_ITERATIONS):
-        response_message = chatbot_client.ask(messages, tools=turn_tools)
+        try:
+            response_message = chatbot_client.ask(messages, tools=turn_tools)
+        except Exception as exc:
+            # The router can leave out a tool that MODEL then tries to call
+            # anyway (the system prompt names every tool) - Groq rejects that
+            # with a 400 'tool_use_failed'. Retry once with every tool, the
+            # same safe fallback used when the router itself fails.
+            if "tool_use_failed" not in str(exc) or turn_tools is chatbot_tools.TOOL_DEFINITIONS:
+                raise
+            turn_tools = chatbot_tools.TOOL_DEFINITIONS
+            response_message = chatbot_client.ask(messages, tools=turn_tools)
         messages.append(_message_to_dict(response_message))
 
         if not response_message.tool_calls:
