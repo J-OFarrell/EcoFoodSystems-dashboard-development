@@ -19,7 +19,7 @@ import json
 import dash
 from dash import Dash, html, dcc, Output, Input, State, callback, dash_table, ALL, MATCH, ctx
 import dash_bootstrap_components as dbc
-import dash_auth
+from login_page import setup_login
 import dash_leaflet as dl
 from flask import request
 from flask_compress import Compress
@@ -200,16 +200,14 @@ if not VALID_USERNAME or not VALID_PASSWORD:
         "(e.g. via a local .env file - see .env.example)."
     )
 
-auth = dash_auth.BasicAuth(
-    app,
-    {VALID_USERNAME: VALID_PASSWORD}
-)
+# Custom sign-in page (login_page.py) instead of the browser's BasicAuth pop-up.
+setup_login(app.server, VALID_USERNAME, VALID_PASSWORD)
 
 
 @app.server.route('/healthz')
 def healthz():
     # Lightweight, unauthenticated target for uptime pingers, so keep-awake
-    # checks don't exercise the full Dash layout/BasicAuth path.
+    # checks don't exercise the full Dash layout/login path.
     return 'ok', 200
 
 
