@@ -955,3 +955,191 @@ body, * {
     background: rgba(29, 87, 79, 0.1);
 }
 
+
+/* =====================================================================
+   Home page theme (Dec 2026): Warm Ivory / Deep Teal / Coral, matching
+   the sign-in page (login_page.py). Palette:
+   ivory #F3EEE8, teal #17645F, teal-dark #0F4A46, coral #FF6845,
+   coral-btn #D94F2B (darker coral so white text passes WCAG AA).
+   ===================================================================== */
+
+.efs-home { background: #F3EEE8 !important; }
+
+/* Hero: photo slideshow (same photos as the sign-in page) under a teal overlay */
+.efs-home-hero { background: #0F4A46 !important; }
+.efs-hero-slides { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.efs-hero-slides::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,74,70,0.78) 0%, rgba(15,74,70,0.62) 45%, rgba(15,74,70,0.92) 100%);
+}
+.efs-hero-slide {
+    position: absolute; inset: 0; opacity: 0;
+    background: center / cover no-repeat;
+    animation: efsSlide 24s ease-in-out infinite;
+}
+.efs-hero-slide:nth-child(1) { background-image: url('/assets/photos/login/login_1_rice.jpg'); animation-delay: -1.2s; }
+.efs-hero-slide:nth-child(2) { background-image: url('/assets/photos/login/login_2_periurban.jpg'); animation-delay: 6.8s; }
+.efs-hero-slide:nth-child(3) { background-image: url('/assets/photos/login/login_3_vendor.jpg'); animation-delay: 14.8s; }
+@keyframes efsSlide {
+    0%   { opacity: 0; transform: scale(1.02); }
+    5%   { opacity: 1; }
+    33%  { opacity: 1; }
+    42%  { opacity: 0; transform: scale(1.12); }
+    100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .efs-hero-slide { animation: none; }
+    .efs-hero-slide:nth-child(1) { opacity: 1; }
+}
+.efs-home-hero > *:not(.efs-hero-slides) { position: relative; z-index: 2; }
+
+.efs-home-title { text-shadow: 0 2px 16px rgba(0,0,0,0.35); }
+.efs-home-hero .efs-home-sub { color: rgba(243,238,232,0.92) !important; }
+
+/* Tabs: frosted-glass segmented control with numbered pills */
+.efs-home-hero { padding-bottom: 32px !important; }
+.efs-home-hero .dash-hero-tab-bar {
+    width: auto; margin: 0 24px; gap: 6px;
+    padding: 8px; border: 1px solid rgba(255,255,255,0.22); border-radius: 20px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.efs-home-hero .dash-hero-tab-btn,
+.efs-home-hero .dash-hero-tab-btn--active {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 20px; border: 0 !important; border-radius: 14px;
+    font-size: 17px !important; font-weight: 600 !important; letter-spacing: 0;
+    white-space: nowrap; opacity: 1;
+    transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease;
+}
+.efs-home-hero .dash-hero-tab-btn { color: rgba(243,238,232,0.88); text-shadow: none; }
+.efs-home-hero .dash-hero-tab-btn:hover { background: rgba(255,255,255,0.14); color: #FFFFFF; }
+.efs-home-hero .dash-hero-tab-btn:active { transform: scale(0.98); }
+.efs-home-hero .dash-hero-tab-btn:focus-visible { outline: 2px solid #FF6845; outline-offset: 2px; }
+.efs-home-hero .dash-hero-tab-btn--active,
+.efs-home-hero .dash-hero-tab-btn--active:hover {
+    background: #F3EEE8 !important; color: #17645F !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22) !important;
+    animation: efsTabIn .3s ease;
+}
+@keyframes efsTabIn { from { transform: scale(0.96); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+.efs-tab-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 30px; height: 26px; padding: 0 7px; border-radius: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.16); color: rgba(243,238,232,0.9);
+    transition: background .25s ease, color .25s ease;
+}
+.efs-home-hero .dash-hero-tab-btn--active .efs-tab-num { background: #D94F2B; color: #FFFFFF; }
+@media (max-width: 1100px) {
+    .efs-home-hero .dash-hero-tab-bar {
+        margin: 0 16px; overflow-x: auto; scrollbar-width: none;
+    }
+    .efs-home-hero .dash-hero-tab-bar::-webkit-scrollbar { display: none; }
+    .efs-home-hero .dash-hero-tab-btn, .efs-home-hero .dash-hero-tab-btn--active { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .efs-home-hero .dash-hero-tab-btn--active { animation: none; }
+}
+
+/* Search box (left) and City dropdown (right): boxy frosted glass, same as the tab bar */
+/* Keep the top bar (and its open dropdown lists) above the title and tab bar,
+   otherwise the lists sit underneath them and can't be scrolled or clicked. */
+.efs-home-hero > .efs-home-topbar { height: 76px !important; z-index: 30 !important; }
+.efs-home-topbar > div > div:first-child { left: 24px !important; width: 340px !important; }
+.efs-home-topbar > div > div:last-child { right: 24px !important; gap: 10px !important; }
+.efs-home-hero label {
+    color: #F3EEE8 !important; font-size: 14px !important; letter-spacing: 0.06em;
+    text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+}
+.efs-home-topbar .Select-control {
+    height: 48px; border-radius: 14px !important;
+    border: 1px solid rgba(255,255,255,0.28) !important;
+    background: rgba(255,255,255,0.12) !important;
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+    transition: background .2s ease, border-color .2s ease;
+}
+.efs-home-topbar .Select-control:hover { background: rgba(255,255,255,0.18) !important; }
+.efs-home-topbar .is-focused .Select-control,
+.efs-home-topbar .is-open .Select-control {
+    border-color: rgba(255,104,69,0.8) !important;
+    box-shadow: 0 0 0 3px rgba(255,104,69,0.3) !important;
+}
+.efs-home-topbar .Select-placeholder,
+.efs-home-topbar .Select-input,
+.efs-home-topbar .Select-value { line-height: 46px !important; padding-left: 14px !important; }
+.efs-home-topbar .Select-placeholder,
+.efs-home-topbar .Select-value-label,
+.efs-home-topbar .Select-input > input { color: #F3EEE8 !important; font-weight: 600; }
+.efs-home-topbar .Select-placeholder { color: rgba(243,238,232,0.8) !important; font-weight: 500; }
+.efs-home-topbar .Select-arrow { border-top-color: #F3EEE8 !important; }
+.efs-home-topbar .Select-clear { color: #F3EEE8; }
+/* Open list stays solid ivory for readability */
+.efs-home-topbar .Select-menu-outer {
+    margin-top: 6px; border-radius: 14px !important;
+    border: 1px solid #E7DFD5 !important; background: #FFFFFF;
+    box-shadow: 0 16px 40px rgba(15,74,70,0.25) !important;
+}
+
+/* Content card */
+.efs-home-panel {
+    background: #FFFFFF;
+    border-radius: 20px !important;
+    border: 1px solid #E7DFD5;
+    box-shadow: 0 10px 30px rgba(15,74,70,0.08) !important;
+}
+.efs-home-eyebrow {
+    display: flex !important; align-items: center; gap: 10px;
+    color: #17645F !important;
+}
+.efs-home-eyebrow::before {
+    content: ""; width: 24px; height: 3px; border-radius: 2px; background: #FF6845;
+}
+.efs-home-panel h2 { color: #17645F !important; letter-spacing: -0.01em; }
+
+/* Sub-domain cards */
+.efs-home .dash-indicator-card,
+.efs-home .dash-indicator-card-disabled {
+    border: 1px solid #E7DFD5;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 10px;
+}
+.efs-home .dash-indicator-card:hover {
+    background: #FBF8F4;
+    border-color: #17645F;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15,74,70,0.10);
+}
+.efs-home .dash-indicator-card { position: relative; overflow: hidden; }
+/* Teal accent bar slides in on the left edge on hover */
+.efs-home .dash-indicator-card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: #17645F; transform: scaleY(0); transition: transform .25s ease;
+}
+.efs-home .dash-indicator-card:hover::before { transform: scaleY(1); }
+.efs-home .dash-hero-explore-inline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 0; border-radius: 10px; padding: 9px 18px;
+    background: rgba(23,100,95,0.09); color: #17645F;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.efs-explore-arrow { display: inline-block; transition: transform .2s ease; }
+.efs-home .dash-indicator-card:hover .dash-hero-explore-inline {
+    background: #D94F2B; color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(217,79,43,0.28);
+}
+.efs-home .dash-indicator-card:hover .efs-explore-arrow { transform: translateX(4px); }
+.efs-home .dash-indicator-card:focus-visible {
+    outline: 3px solid #17645F; outline-offset: 2px;
+}
+
+/* City tag in the content card (top right) */
+.efs-home-city {
+    display: inline-block !important; padding: 7px 12px; border-radius: 8px;
+    background: rgba(23,100,95,0.09); color: #17645F !important;
+    font-size: 12px !important; font-weight: 700 !important;
+}

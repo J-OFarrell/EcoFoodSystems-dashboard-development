@@ -1491,7 +1491,8 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
         is_active = (expanded_section == title)
         tab_buttons.append(
             html.Button(
-                title,
+                [html.Span(f'{num:02d}', className='efs-tab-num'),
+                 html.Span(title, className='efs-tab-label')],
                 id={
                     'type': 'home-pillar-atlas-btn',
                     'section': title,
@@ -1607,7 +1608,8 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
                 'flex': '1',
                 'minWidth': '0',
             }),
-            html.Span('EXPLORE →', className='dash-hero-explore-inline') if not is_coming_soon else None,
+            html.Span(['Explore', html.Span('→', className='efs-explore-arrow')],
+                      className='dash-hero-explore-inline') if not is_coming_soon else None,
         ]
 
         if not is_coming_soon:
@@ -1655,6 +1657,7 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
             html.Div([
                 html.Span(
                     f"PILLAR {active_index} OF 6  ·  {pillar_counts.get(active_count_key, 0)} INDICATORS",
+                    className='efs-home-eyebrow',
                     style={
                         'color': '#7A9A3A',
                         'fontSize': '12px',
@@ -1682,6 +1685,7 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
             html.Div([
                 html.Span(
                     f'CITY: {city_label}',
+                    className='efs-home-city',
                     style={
                         'color': '#9ca3af',
                         'fontSize': '11px',
@@ -1706,7 +1710,7 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
             html.P('No sub-domains available yet.', style={'color': '#9ca3af', 'padding': '20px 0'})
         ]),
         legend,
-    ], style={
+    ], className='efs-home-panel', style={
         'backgroundColor': 'white',
         'borderRadius': '12px',
         'boxShadow': '0 4px 20px rgba(0,0,0,0.1)',
@@ -1714,17 +1718,19 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
     })
 
     hero = html.Div([
+        # Background photo slideshow (styles in assets/style.css, .efs-hero-*)
+        html.Div([html.Div(className='efs-hero-slide') for _ in range(3)], className='efs-hero-slides'),
         # Top bar: city selector floats via absolute positioning within this 60px container
         html.Div([
             city_selector(selected_city=selected_city, visible=True),
-        ], style={
+        ], className='efs-home-topbar', style={
             'position': 'relative',
             'height': '60px',
             'width': '100%',
         }),
         # Title + subtitle
         html.Div([
-            html.H1('ECOFOODSYSTEMS DASHBOARD', style={
+            html.H1('ECOFOODSYSTEMS DASHBOARD', className='efs-home-title', style={
                 'color': 'white',
                 'fontWeight': '800',
                 'fontSize': 'clamp(24px, 4vw, 44px)',
@@ -1743,6 +1749,7 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
                     style={'color': 'white', 'textDecoration': 'underline'} # Force link to be white
                 )
             ],
+                className='efs-home-sub',
                 style={
                     'color': 'rgba(255,255,255,0.85)',
                     'fontSize': '15px',
@@ -1755,9 +1762,10 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
         ], style={'padding': '16px 24px 0', 'textAlign': 'center'}),
         # Tab bar — sits at the bottom edge of the hero
         html.Div(tab_buttons, className='dash-hero-tab-bar'),
-    ], style={
+    ], className='efs-home-hero', style={
         'background': 'linear-gradient(135deg, #0F2E2A 0%, #2A7A6F 50%, #5FA89A 100%)',
         'paddingBottom': '0',
+        'paddingTop': '8px',
         'position': 'relative',
         'zIndex': '20',
     })
@@ -1765,12 +1773,12 @@ def landing_page_layout(background_image=None, tab_backgrounds=None, selected_ci
     return html.Div([
         hero,
         html.Div([content_panel], style={
-            'margin': '-20px 24px 0 24px',
+            'margin': '24px 24px 0 24px',
             'position': 'relative',
             'zIndex': '10',
         }),
         footer,
-    ], style={
+    ], className='efs-home', style={
         'backgroundColor': '#ffffff',
         'minHeight': '100vh',
         'width': '100%',

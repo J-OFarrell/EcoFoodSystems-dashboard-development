@@ -182,7 +182,7 @@ def indicator_search_bar(selected_city='hanoi'):
         id='indicator-search-dropdown',
         options=_build_indicator_search_options(selected_city),
         value=None,
-        placeholder='🔍',
+        placeholder='🔍  Search indicators…',
         searchable=True,
         clearable=True,
         # This Dash version sizes every virtualized row uniformly (no per-row
