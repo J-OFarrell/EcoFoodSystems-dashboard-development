@@ -369,6 +369,36 @@ def city_selector(selected_city='hanoi', visible=True):
     ])
 
 
+# ===================== Map page building blocks =====================
+# Full-size map with a floating glass controls panel. A map page is:
+#   html.Div([map_panel_open_button(), <panel className="efs-map-panel">,
+#             <map className="efs-map-area">], className="efs-map-page")
+# Styles: .efs-map-* in assets/style.css; hide/show: assets/efs_map_panel.js.
+
+def map_panel_open_button():
+    """'Show controls' button, visible only while the panel is hidden."""
+    return html.Button("☰  Show controls", className="efs-map-panel-open", n_clicks=0)
+
+
+def map_panel_header(eyebrow, title, about=None):
+    """Panel header card: small label, title, hide button, folded 'About this page'."""
+    children = [
+        html.Div([
+            html.Div([
+                html.Span(eyebrow, className="efs-map-eyebrow"),
+                html.H2(title, className="efs-map-title"),
+            ]),
+            html.Button("«", className="efs-map-panel-toggle", title="Hide controls", n_clicks=0),
+        ], className="efs-map-head"),
+    ]
+    if about:
+        children.append(html.Details([html.Summary("About this page"), html.P(about)],
+                                     className="efs-map-about"))
+    return dbc.Card(dbc.CardBody(children), className="efs-map-intro",
+                    style={"padding": "6px", "marginBottom": "10px",
+                           "backgroundColor": "#FFFFFF", "borderRadius": "12px"})
+
+
 # ========================== Footer ==========================
 
 footer = html.Footer([

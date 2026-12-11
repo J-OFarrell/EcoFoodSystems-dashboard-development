@@ -15,7 +15,7 @@ from config import (
     hero_gradient, sidebar_colors, sub_city_level_metrics, cols_labels_hex_vars,
     _BASEMAP_STYLE,
 )
-from shared_components import sidebar_addis as sidebar, sidebar_addis_vendor, city_selector
+from shared_components import sidebar_addis as sidebar, sidebar_addis_vendor, city_selector, map_panel_header, map_panel_open_button
 from dashboard_components import create_nutrition_kpi_card, create_price_volatility_kpi_card
 from data_access import (
     df_sh, variables, df_indicators, df_policies_addis, df_lca,
@@ -595,6 +595,7 @@ def livelihoods_poverty_equity_tab_layout():
 
     return html.Div([
         city_selector(selected_city='addis', visible=False),  # Hidden but present for callback
+        map_panel_open_button(),
         
         #html.Div([sidebar], style={
         #                                "width": "15%",
@@ -606,24 +607,9 @@ def livelihoods_poverty_equity_tab_layout():
 
         # Left Panel: text, dropdown, bar chart
         html.Div([
-        dbc.Card([
-                dbc.CardBody([
-                    html.H2("Livelihoods, Poverty, and Equity", style=header_style),
-                    html.H4("Multidimensional Poverty Index", style={**header_style, "fontSize": "16px", "margin": "10px"}),
-                    html.Hr(style={"borderTop": f"2px solid {brand_colors['Teal']}", "margin": "6px 0"}),
-                    html.P("The Multidimensional Poverty Index (MPI) assesses poverty across health, education, and living standards using ten indicators including nutrition, schooling, sanitation, water, electricity, and housing. This spatial analysis maps deprivation levels across Addis Ababa's sub-cities, revealing where households face multiple overlapping disadvantages. These insights identify priority areas for targeted interventions, supporting equitable resource allocation and sustainable poverty reduction strategies aligned with SDG goals.",
-                            style={  "margin": "10px 6px", 
-                                    "fontSize": "14px",
-                                    "textAlign": "justify",
-                                    "whiteSpace": "normal",
-                                    })
-                            ])
-                            ], style={  "flex": "0 0 auto",
-                                        "padding":"6px",
-                                        "marginBottom": "16px",
-                                        "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
-                                        "backgroundColor": "#FFFFFF",
-                                        "borderRadius": "12px"}),
+        map_panel_header(
+            "Livelihoods, Poverty, and Equity", "Multidimensional Poverty Index",
+            "The Multidimensional Poverty Index (MPI) assesses poverty across health, education, and living standards using ten indicators including nutrition, schooling, sanitation, water, electricity, and housing. This spatial analysis maps deprivation levels across Addis Ababa's sub-cities, revealing where households face multiple overlapping disadvantages. These insights identify priority areas for targeted interventions, supporting equitable resource allocation and sustainable poverty reduction strategies aligned with SDG goals."),
 
         html.Div([
             dbc.Card([
@@ -682,7 +668,7 @@ def livelihoods_poverty_equity_tab_layout():
                         "zIndex": 2,
                         "position": "relative",
                     }),
-                    ],style={
+                    ], className="efs-map-panel", style={
         "overflowY": "auto",
         "display": "flex",
         "flexDirection": "column",
@@ -704,7 +690,7 @@ def livelihoods_poverty_equity_tab_layout():
                            "margin": "0"}),
                 loading_id="loading-map-addis",
             )
-        ], style={
+        ], className="efs-map-area", style={
             "flex": "1",
             "height": "100%",
             "padding": "0",
@@ -719,7 +705,7 @@ def livelihoods_poverty_equity_tab_layout():
             "position": "relative",
         })
 
-    ], style={
+    ], className="efs-map-page", style={
         "display": "flex",
         "width": "100vw",
         "height": "100vh",
@@ -1250,12 +1236,12 @@ def diets_nutrition_health_tab_layout(selected_city='addis'):
                 # Main content area
                 html.Div([
                     # CHILDREN Section (6 cards)
-                    html.H3("Children Aged 0-59 Months", style={
-                        "color": brand_colors['Brown'],
+                    html.H3("Children Aged 0-59 Months", className="efs-section-title", style={
+                        "color": "#17645F", "display": "flex", "alignItems": "center", "gap": "12px",
                         "fontWeight": "bold",
                         "marginTop": "20px",
                         "marginBottom": "15px",
-                        "borderBottom": f"3px solid {brand_colors['Mid green']}",
+                        "borderBottom": "1px solid #EFE7DD",
                         "paddingBottom": "10px"
                     }),
                     dbc.Row([
@@ -1268,12 +1254,12 @@ def diets_nutrition_health_tab_layout(selected_city='addis'):
                     ]),
 
                     # ADOLESCENT GIRLS Section (4 cards)
-                    html.H3("Adolescent Girls (10-19 Years)", style={
-                        "color": brand_colors['Brown'],
+                    html.H3("Adolescent Girls (10-19 Years)", className="efs-section-title", style={
+                        "color": "#17645F", "display": "flex", "alignItems": "center", "gap": "12px",
                         "fontWeight": "bold",
                         "marginTop": "30px",
                         "marginBottom": "15px",
-                        "borderBottom": f"3px solid {brand_colors['Mid green']}",
+                        "borderBottom": "1px solid #EFE7DD",
                         "paddingBottom": "10px"
                     }),
                     dbc.Row([
@@ -1283,12 +1269,12 @@ def diets_nutrition_health_tab_layout(selected_city='addis'):
                     ]),
                     
                     # WOMEN Section (2 cards)
-                    html.H3("Women (15-49 Years)", style={
-                        "color": brand_colors['Brown'],
+                    html.H3("Women (15-49 Years)", className="efs-section-title", style={
+                        "color": "#17645F", "display": "flex", "alignItems": "center", "gap": "12px",
                         "fontWeight": "bold",
                         "marginTop": "30px",
                         "marginBottom": "15px",
-                        "borderBottom": f"3px solid {brand_colors['Mid green']}",
+                        "borderBottom": "1px solid #EFE7DD",
                         "paddingBottom": "10px"
                     }),
                     dbc.Row([
@@ -1454,6 +1440,7 @@ def food_accessibility_vendor_properties_tab_layout(selected_city='addis'):
     return html.Div([
             city_selector(selected_city=selected_city, visible=False),  # Hidden but present for callback
             dcc.Store(id="transport-mode", data="walk"),
+            map_panel_open_button(),
             #html.Div([sidebar], style={
             #                    "width": "15%",
             #                    "height": "100%",
@@ -1465,34 +1452,9 @@ def food_accessibility_vendor_properties_tab_layout(selected_city='addis'):
 
             # Left Panel
             html.Div([
-                dbc.Card([
-                    dbc.CardBody([
-                        html.Div([
-                            html.H2("Food Vendor Analysis", style={**header_style, "fontSize": "22px", "fontWeight": "700", "color": "#1d574f"}),
-                            html.P(f"This map shows a number of urban food vendor metrics across {cityname}'s sub-cities regions. These metrics include food outlet density, and highlights areas accessible through a combination of walking, public transportation or driving to identify areas of the city that have prominent food deserts and swamps. Additional layers can be added to the map using the dropdowns below, such as average land-surface temperature and canopy cover, which are important indicators of urban heat island effects and green space access that can further exacerbate food environment inequities.",
-                                       style={  "margin": "10px 6px",
-                                                "fontSize": "14px",
-                                                "color": "#4B5563",
-                                                "whiteSpace": "normal",
-                                                })],
-                                style={
-                                    'margin': '2px 0px',
-                                    'zIndex': '1000',
-                                    'justifyContent': 'end',
-                                    'alignItems': 'center',
-                                    'textAlign': 'center'
-                    })],style={
-                                "display": "flex",
-                                "flexDirection": "column",
-                                "height": "100%",
-                                "padding": "14px 24px",
-                            })
-                ], style={"height": "auto",
-                            "padding": "0",
-                            "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
-                            "backgroundColor": "#FFFFFF",
-                            "borderRadius": "12px",
-                            "marginBottom": "16px"}),
+                map_panel_header(
+                    "Food Environments", "Food Vendor Analysis",
+                    f"This map shows a number of urban food vendor metrics across {cityname}'s sub-cities regions. These metrics include food outlet density, and highlights areas accessible through a combination of walking, public transportation or driving to identify areas of the city that have prominent food deserts and swamps. Additional layers can be added to the map using the dropdowns below, such as average land-surface temperature and canopy cover, which are important indicators of urban heat island effects and green space access that can further exacerbate food environment inequities."),
 
                     dbc.Card([
                         dbc.CardBody([
@@ -1695,7 +1657,7 @@ def food_accessibility_vendor_properties_tab_layout(selected_city='addis'):
                 #            "backgroundColor": brand_colors['White'],
                 #            "border-radius": "10px"}),
                 
-            ], style={
+            ], className="efs-map-panel", style={
                     "width": "min(40%)",
                     "height": "100%",
                     "padding": "10px",
@@ -1751,7 +1713,7 @@ def food_accessibility_vendor_properties_tab_layout(selected_city='addis'):
                             style={"height": "100%", "width": "100%"}
                         )
                     )
-                ], style={
+                ], className="efs-map-area", style={
                     "flex": "1",
                     "height": "100%",
                     "padding": "0",
@@ -1767,7 +1729,7 @@ def food_accessibility_vendor_properties_tab_layout(selected_city='addis'):
                     "position": "relative",
                 })
 
-        ], style={
+        ], className="efs-map-page", style={
                     "display": "flex",
                     "width": "100%",
                     "height": "100%",

@@ -18,7 +18,7 @@ import plotly.express as px
 import json
 
 from config import brand_colors, header_style, kpi_card_style_2, card_style, hero_gradient, sidebar_colors, _BASEMAP_STYLE
-from shared_components import sidebar_hanoi as sidebar, city_selector
+from shared_components import sidebar_hanoi as sidebar, city_selector, map_panel_header, map_panel_open_button
 from dashboard_components import create_nutrition_kpi_card, create_nutrition_kpi_card_hanoi
 from data_access import (
     df_sh_hanoi, mpi_vars, df_diet_2_hanoi, isochrones_geojson_files_hanoi,
@@ -1054,34 +1054,39 @@ def render_temporal_resilience_layout():
         "height": "100%",
         "overflowY": "auto",
         "padding": "6px",
-        "backgroundColor": sidebar_colors['Hover (dark card)']
+        "backgroundColor": "#FFFFFF"
     })
 
 def render_spatial_climate_layout(climate_indicator_options, indicator_descriptions, infrastructure_options, n, quarter_marks):
     """Spatial (map) sub-layout for the resilience tab."""
     return html.Div([
 
-        # ── Left panel ──────────────────────────────────────────
+        # Shown only while the floating panel is hidden (assets/efs_map_panel.js)
+        html.Button("☰  Show controls", className="efs-map-panel-open", n_clicks=0),
+
+        # ── Left panel (floats over the map; styles: .efs-map-* in style.css) ──
         html.Div([
 
             dbc.Card([
                 dbc.CardBody([
-                    html.H2("Environment and Climate Change", style=header_style),
-                    html.H4("Agriculture and Climate Resilience", style={**header_style, "fontSize": "16px", "margin": "10px"}),
-                    html.Hr(style={"borderTop": f"2px solid {brand_colors['Teal']}", "margin": "6px 0"}),
-                    html.P(
-                        "This page provides a multi-dimensional view of biophysical shocks across Hanoi's districts and nationally, "
-                        "integrating climate resilience for vegetation health in key production areas, water availability trends, and districts most "
-                        "frequently impacted by severe water deficits. "
-                        "Select an indicator below to explore how different aspects of biophysical shocks have evolved over time. ",
-                        style={
-                            "margin": "10px 6px",
-                            "fontSize": 'clamp(0.6em, 0.9em, 1.0em)',
-                            "whiteSpace": "normal",
-                        }
-                    )
+                    html.Div([
+                        html.Div([
+                            html.Span("Agriculture and Climate Resilience", className="efs-map-eyebrow"),
+                            html.H2("Environment and Climate Change", className="efs-map-title"),
+                        ]),
+                        html.Button("«", className="efs-map-panel-toggle", title="Hide controls", n_clicks=0),
+                    ], className="efs-map-head"),
+                    html.Details([
+                        html.Summary("About this page"),
+                        html.P(
+                            "This page provides a multi-dimensional view of biophysical shocks across Hanoi's districts and nationally, "
+                            "integrating climate resilience for vegetation health in key production areas, water availability trends, and districts most "
+                            "frequently impacted by severe water deficits. "
+                            "Select an indicator below to explore how different aspects of biophysical shocks have evolved over time. ",
+                        ),
+                    ], className="efs-map-about"),
                 ])
-            ], style={
+            ], className="efs-map-intro", style={
                 "height": "auto", "padding": "6px", "marginBottom": "16px",
                 "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
                 "backgroundColor": "#FFFFFF", "borderRadius": "12px"
@@ -1275,14 +1280,14 @@ def render_spatial_climate_layout(climate_indicator_options, indicator_descripti
                 "backgroundColor": "#FFFFFF", "borderRadius": "12px",
                 "display": "flex", "flexDirection": "column"
             }),
-        ], style={
+        ], className="efs-map-panel", style={
             "width": "min(50%)", "height": "100%", "padding": "10px",
             "backgroundColor": "#FFFFFF", "borderRadius": "0", "margin": "0",
             "display": "flex", "flexDirection": "column", "justifyContent": "flex-start",
             "overflowY": "auto", "boxSizing": "border-box", "position": "relative",
         }),
 
-        # ── Right panel: map ─────────────────────────────────────
+        # ── Map: fills the whole page area under the panel ───────
         html.Div(
             dcc.Loading(
                 id="loading-drought-map",
@@ -1307,10 +1312,11 @@ def render_spatial_climate_layout(climate_indicator_options, indicator_descripti
                     style={"height": "100%", "width": "100%"},
                 ),
             ),
+            className="efs-map-area",
             style={"flex": "1", "height": "100%", "minHeight": "calc(100vh - 140px)"}
         ),
 
-    ], style={"display": "flex", "width": "100%", "height": "100%"})
+    ], className="efs-map-page", style={"display": "flex", "width": "100%", "height": "100%"})
 
 def render_lulc_layout(lulc_indicator_options):
     """Land-use & Land-cover sub-layout for the resilience tab."""
@@ -1320,21 +1326,28 @@ def render_lulc_layout(lulc_indicator_options):
 
     return html.Div([
 
+        # Shown only while the floating panel is hidden (assets/efs_map_panel.js)
+        html.Button("☰  Show controls", className="efs-map-panel-open", n_clicks=0),
+
         html.Div([
             dbc.Card([
                 dbc.CardBody([
-                    html.H2("Land-use & Land-cover", style=header_style),
-                    html.P(
-                        "Explore district-level land-use and land-cover indicators for Hanoi. "
-                        "Select a variable to display the corresponding district pattern on the map.",
-                        style={
-                            "margin": "10px 6px",
-                            "fontSize": 'clamp(0.6em, 0.9em, 1.0em)',
-                            "whiteSpace": "normal",
-                        }
-                    ),
+                    html.Div([
+                        html.Div([
+                            html.Span("Environment and Climate Change", className="efs-map-eyebrow"),
+                            html.H2("Land-use & Land-cover", className="efs-map-title"),
+                        ]),
+                        html.Button("«", className="efs-map-panel-toggle", title="Hide controls", n_clicks=0),
+                    ], className="efs-map-head"),
+                    html.Details([
+                        html.Summary("About this page"),
+                        html.P(
+                            "Explore district-level land-use and land-cover indicators for Hanoi. "
+                            "Select a variable to display the corresponding district pattern on the map.",
+                        ),
+                    ], className="efs-map-about"),
                 ])
-            ], style={
+            ], className="efs-map-intro", style={
                 "height": "auto", "padding": "6px", "marginBottom": "16px",
                 "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
                 "backgroundColor": "#FFFFFF", "borderRadius": "12px"
@@ -1344,10 +1357,8 @@ def render_lulc_layout(lulc_indicator_options):
                 dbc.CardBody([
                     html.P(
                         "Select a land-cover indicator:",
-                        style={
-                            "margin": "6px", "fontSize": 'clamp(0.7em, 1em, 1.0em)',
-                            "textAlign": "center", "fontStyle": "italic"
-                        }
+                        style={"margin": "0 0 8px 0", "fontSize": "14px",
+                               "fontWeight": "600", "color": "#1d574f"}
                     ),
                     dcc.Dropdown(
                         id="lulc-indicator-select",
@@ -1367,7 +1378,7 @@ def render_lulc_layout(lulc_indicator_options):
                 "backgroundColor": "#FFFFFF", "borderRadius": "12px",
                 "zIndex": "2000", "position": "relative"
             }),
-        ], style={
+        ], className="efs-map-panel", style={
             "width": "min(50%)", "height": "100%", "padding": "10px",
             "backgroundColor": brand_colors['White'], "borderRadius": "0", "margin": "0",
             "display": "flex", "flexDirection": "column", "justifyContent": "flex-start",
@@ -1400,10 +1411,11 @@ def render_lulc_layout(lulc_indicator_options):
                     style={"height": "100%", "width": "100%"},
                 ),
             ),
+            className="efs-map-area",
             style={"flex": "1", "height": "100%", "minHeight": "calc(100vh - 140px)"}
         ),
 
-    ], style={"display": "flex", "width": "100%", "height": "100%"})
+    ], className="efs-map-page", style={"display": "flex", "width": "100%", "height": "100%"})
 
 def environment_climate_change_tab(all_quarters, default_view='Biophysical shocks'):
     """Hà Nội climate tab layout - Multi-dimensional Climate Stress Indicators"""
@@ -1565,7 +1577,7 @@ def temporal_resilience_tab():
             ),
         ], style={
             "flex": "1", "height": "100%", "display": "flex", "flexDirection": "column",
-            "backgroundColor": brand_colors['Teal'], "padding": "10px",
+            "backgroundColor": "#FFFFFF", "padding": "10px",
             "overflowY": "auto", "boxSizing": "border-box",
         }),
 
@@ -2021,37 +2033,13 @@ def vendor_properties_tab(selected_city='hanoi'):
     return html.Div([
             city_selector(selected_city=selected_city, visible=False),  # Hidden but present for callback
             dcc.Store(id="transport-mode", data="walk"),
+            map_panel_open_button(),
 
             # Left Panel
             html.Div([
-                dbc.Card([
-                    dbc.CardBody([
-                        html.Div([
-                            html.H2("Food Vendor Analysis", style={**header_style, "fontSize": "22px", "fontWeight": "700", "color": "#1d574f"}),
-                            html.P(f"This map shows a number of urban food vendor metrics across {cityname}'s districts. These metrics include food outlet density, and highlights areas accessible through a combination of walking, public transportation or driving to identify areas of the city that have prominent food deserts and swamps.",
-                                        style={  "margin": "10px 6px",
-                                                "fontSize": "14px",
-                                                "color": "#4B5563",
-                                                "whiteSpace": "normal",
-                                                })],
-                                style={
-                                    'margin': '2px 0px',
-                                    'zIndex': '1000',
-                                    'justifyContent': 'end',
-                                    'alignItems': 'center',
-                                    'textAlign': 'center'
-                    })],style={
-                                "display": "flex",
-                                "flexDirection": "column",
-                                "height": "100%",
-                                "padding": "14px 24px",
-                            })
-                ], style={"height": "auto",
-                            "padding": "0",
-                            "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
-                            "backgroundColor": "#FFFFFF",
-                            "borderRadius": "12px",
-                            "marginBottom": "16px"}),
+                map_panel_header(
+                    "Food Environments", "Food Vendor Analysis",
+                    f"This map shows a number of urban food vendor metrics across {cityname}'s districts. These metrics include food outlet density, and highlights areas accessible through a combination of walking, public transportation or driving to identify areas of the city that have prominent food deserts and swamps."),
 
                     dbc.Card([
                         dbc.CardBody([
@@ -2185,7 +2173,7 @@ def vendor_properties_tab(selected_city='hanoi'):
                             "marginBottom": "16px"}),
 
                             
-            ], style={
+            ], className="efs-map-panel", style={
                     "width": "min(50%)",
                     "height": "100%",
                     "padding": "10px",
@@ -2241,7 +2229,7 @@ def vendor_properties_tab(selected_city='hanoi'):
                             style={"height": "100%", "width": "100%"}
                         )
                     )
-                ], style={
+                ], className="efs-map-area", style={
                     "flex": "1",
                     "height": "100%",
                     "padding": "0",
@@ -2257,7 +2245,7 @@ def vendor_properties_tab(selected_city='hanoi'):
                     "position": "relative",
                 })
 
-        ], style={
+        ], className="efs-map-page", style={
                     "display": "flex",
                     "width": "100%",
                     "height": "100%",
@@ -2966,7 +2954,7 @@ def nutritional_status_tab():
 
     ], style={
         "width": "100%", "height": "100%", "display": "flex", "flexDirection": "column",
-        "padding": "6px", "backgroundColor": sidebar_colors['Hover (dark card)'], "overflowY": "auto",
+        "padding": "6px", "backgroundColor": "#FFFFFF", "overflowY": "auto",
     })
 
 # ── Dietary intake (DQQ) ─────────────────────────────────────────────────────
@@ -3200,7 +3188,7 @@ def dietary_intake_tab():
 
     ], style={
         "width": "100%", "height": "100%", "display": "flex", "flexDirection": "column",
-        "padding": "6px", "backgroundColor": sidebar_colors['Hover (dark card)'], "overflowY": "auto",
+        "padding": "6px", "backgroundColor": "#FFFFFF", "overflowY": "auto",
     })
 
 
@@ -3208,6 +3196,7 @@ def income_growth_distribution_tab():
     """Hà Nội poverty tab layout"""
     return html.Div([
         city_selector(selected_city='hanoi', visible=False),  # Hidden but present for callback
+        map_panel_open_button(),
         
         #html.Div([sidebar], style={
         #    "width": "15%",
@@ -3219,22 +3208,9 @@ def income_growth_distribution_tab():
         #}),
 
         html.Div([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H2("Multidimensional Poverty Index", style=header_style),
-                    html.P("The Multidimensional Poverty Index (MPI) assesses poverty across health, education, and living standards using ten indicators including nutrition, schooling, sanitation, water, electricity, and housing. This spatial analysis maps deprivation levels across Hanoi's districts, revealing where households face multiple overlapping disadvantages. These insights identify priority areas for targeted interventions, supporting equitable resource allocation and sustainable poverty reduction strategies aligned with SDG goals.",
-                            style={  "margin": "10px 6px", 
-                                    "fontSize": 'clamp(0.6em, 0.8em, 1.0em)',
-                                    #"textAlign": "justify",
-                                    "whiteSpace": "normal",
-                                    })
-                ])
-            ], style={  "flex": "0 0 auto",
-                        "padding":"6px",
-                        "marginBottom": "16px",
-                        "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
-                        "backgroundColor": "#FFFFFF",
-                        "borderRadius": "12px"}),
+            map_panel_header(
+                "Income Growth & Distribution", "Multidimensional Poverty Index",
+                "The Multidimensional Poverty Index (MPI) assesses poverty across health, education, and living standards using ten indicators including nutrition, schooling, sanitation, water, electricity, and housing. This spatial analysis maps deprivation levels across Hanoi's districts, revealing where households face multiple overlapping disadvantages. These insights identify priority areas for targeted interventions, supporting equitable resource allocation and sustainable poverty reduction strategies aligned with SDG goals."),
 
             html.Div([
                 dbc.Card([
@@ -3295,7 +3271,7 @@ def income_growth_distribution_tab():
                 "position": "relative",
                 "overflowY": "auto"
             }),
-        ],style={
+        ], className="efs-map-panel", style={
             "overflowY": "auto",
             "display": "flex",
             "flexDirection": "column",
@@ -3319,7 +3295,7 @@ def income_growth_distribution_tab():
                            "margin": "0"}),
                 loading_id="loading-map-hanoi",
             )
-        ], style={
+        ], className="efs-map-area", style={
             "flex": "1",
             "height": "100%",
             "padding": "0",
@@ -3334,7 +3310,7 @@ def income_growth_distribution_tab():
             "position": "relative",
         })
 
-    ], style={
+    ], className="efs-map-page", style={
         "display": "flex",
         "width": "100vw",
         "height": "100vh",

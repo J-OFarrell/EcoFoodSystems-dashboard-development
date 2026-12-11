@@ -1143,3 +1143,609 @@ body, * {
     background: rgba(23,100,95,0.09); color: #17645F !important;
     font-size: 12px !important; font-weight: 700 !important;
 }
+
+/* =====================================================================
+   Map pages: full-size map with a floating controls panel (Dec 2026).
+   Page:  .efs-map-page > [.efs-map-panel-open button, .efs-map-panel, .efs-map-area]
+   Toggle: assets/efs_map_panel.js adds/removes .efs-map-panel-collapsed.
+   ===================================================================== */
+.efs-map-page {
+    position: relative !important; display: block !important;
+    height: calc(100vh - 140px) !important; min-height: 520px;
+    border-radius: 20px; overflow: hidden;
+    background: #F3EEE8; box-shadow: 0 10px 30px rgba(15,74,70,0.08);
+}
+.efs-map-area {
+    position: absolute !important; inset: 0; z-index: 0;
+    height: 100% !important; min-height: 0 !important;
+}
+.efs-map-panel {
+    position: absolute !important; top: 16px; left: 16px; bottom: 16px; z-index: 5;
+    width: 400px !important; max-width: calc(100% - 32px); height: auto !important;
+    padding: 12px !important; gap: 0;
+    background: rgba(255,255,255,0.88) !important;
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(231,223,213,0.9);
+    border-radius: 18px !important;
+    box-shadow: 0 16px 40px rgba(15,74,70,0.18);
+    transition: transform .3s ease, opacity .3s ease;
+    scrollbar-width: thin;
+}
+.efs-map-panel > .card {
+    border: 1px solid #E7DFD5 !important; border-radius: 14px !important;
+    box-shadow: none !important; margin-bottom: 10px !important;
+}
+.efs-map-page.efs-map-panel-collapsed .efs-map-panel {
+    transform: translateX(calc(-100% - 24px)); opacity: 0; pointer-events: none;
+}
+
+/* Panel header: eyebrow + title + hide button */
+.efs-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.efs-map-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #17645F;
+}
+.efs-map-eyebrow::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: #FF6845; flex-shrink: 0; }
+.efs-map-title { font-size: 22px !important; font-weight: 700; color: #17645F; margin: 6px 0 0 !important; line-height: 1.2; text-align: left !important; }
+.efs-map-panel-toggle {
+    flex-shrink: 0; width: 34px; height: 34px; border: 0; border-radius: 10px;
+    background: rgba(23,100,95,0.09); color: #17645F; font-size: 18px; font-weight: 700; line-height: 1;
+    cursor: pointer; transition: background .2s ease, color .2s ease;
+}
+.efs-map-panel-toggle:hover { background: #17645F; color: #FFFFFF; }
+
+/* "About this page" fold-out */
+.efs-map-about { margin-top: 12px; }
+.efs-map-about summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: #17645F;
+}
+.efs-map-about summary::-webkit-details-marker { display: none; }
+.efs-map-about summary::before { content: "▸"; transition: transform .2s ease; }
+.efs-map-about[open] summary::before { transform: rotate(90deg); }
+.efs-map-about p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: #4B5563; }
+
+/* "Show controls" button, only while the panel is hidden */
+.efs-map-panel-open {
+    position: absolute; top: 16px; left: 16px; z-index: 6; display: none;
+    padding: 10px 16px; border: 0; border-radius: 12px;
+    background: #17645F; color: #FFFFFF; font-size: 14px; font-weight: 600;
+    box-shadow: 0 8px 22px rgba(15,74,70,0.3); cursor: pointer;
+}
+.efs-map-panel-open:hover { background: #0F4A46; }
+.efs-map-page.efs-map-panel-collapsed .efs-map-panel-open { display: inline-flex; }
+
+@media (max-width: 860px) {
+    .efs-map-page { height: auto !important; overflow: visible; }
+    .efs-map-area { position: relative !important; height: 60vh !important; }
+    .efs-map-panel { position: relative !important; inset: auto; width: auto !important; max-width: none; margin: 12px; }
+}
+
+/* Map pages: frosted glass over the map (same feel as the home page header) */
+.efs-map-panel {
+    background: rgba(255,255,255,0.38) !important;
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.55) !important;
+    box-shadow: 0 20px 50px rgba(15,74,70,0.22), inset 0 1px 0 rgba(255,255,255,0.6) !important;
+}
+.efs-map-panel > .card {
+    background: rgba(255,255,255,0.62) !important;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.7) !important;
+    box-shadow: 0 4px 14px rgba(15,74,70,0.06) !important;
+}
+/* Dark description box inside the panel: teal glass */
+.efs-map-panel #climate-indicator-description-card {
+    background: rgba(23,100,95,0.86) !important;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-left-color: #FF6845 !important;
+}
+/* Hide / show buttons in glass too */
+.efs-map-panel-toggle {
+    background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.efs-map-panel-open {
+    background: rgba(23,100,95,0.78);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.35);
+}
+.efs-map-panel-open:hover { background: rgba(15,74,70,0.9); }
+
+/* =====================================================================
+   Sidebar theme (Dec 2026): deep teal over a faint photo, glass rows,
+   numbered pillars like the home tabs, ivory + coral for open/selected.
+   Overrides the .dash-sidebar-card--dark rules above.
+   ===================================================================== */
+.dash-sidebar-card.dash-sidebar-card--dark {
+    background:
+        linear-gradient(180deg, rgba(15,74,70,0.90) 0%, rgba(15,74,70,0.95) 60%, rgba(12,58,55,0.98) 100%),
+        url('/assets/photos/login/login_1_rice.jpg') center / cover no-repeat !important;
+    border: 0 !important; border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(15,74,70,0.18);
+    padding: 14px !important;
+}
+
+/* Home button: ivory tile */
+.dash-sidebar-card--dark .dash-sidebar-home-btn {
+    background-color: #F3EEE8 !important; color: #17645F !important;
+    border: 0 !important; border-radius: 14px !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18) !important;
+    transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.dash-sidebar-card--dark .dash-sidebar-home-btn:hover {
+    background-color: #FFFFFF !important; color: #17645F !important;
+    transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,0.22) !important;
+}
+
+/* Search: glass box */
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-control {
+    height: 44px; border-radius: 12px !important;
+    border: 1px solid rgba(255,255,255,0.22) !important;
+    background: rgba(255,255,255,0.10) !important;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-control:hover { background: rgba(255,255,255,0.16) !important; }
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .is-focused .Select-control,
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .is-open .Select-control {
+    border-color: rgba(255,104,69,0.8) !important; box-shadow: 0 0 0 3px rgba(255,104,69,0.3) !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-placeholder,
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-input,
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-value { line-height: 42px !important; }
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-placeholder { color: rgba(243,238,232,0.75) !important; }
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-value-label,
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-input > input { color: #F3EEE8 !important; }
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-arrow { border-top-color: #F3EEE8 !important; }
+.dash-sidebar-card--dark .dash-sidebar-search-wrap .Select-menu-outer {
+    border-radius: 12px !important; margin-top: 6px; border: 1px solid #E7DFD5 !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3) !important;
+}
+
+/* Pillars: numbered glass rows */
+.dash-sidebar-card--dark .dash-sidebar-pillar-list { counter-reset: efsPillar; gap: 6px !important; display: flex; flex-direction: column; }
+.dash-sidebar-card--dark .dash-sidebar-pillar-list .dash-sidebar-pillar-card + .dash-sidebar-pillar-card { border-top: 0 !important; }
+.dash-sidebar-card--dark .dash-sidebar-pillar-card { counter-increment: efsPillar; }
+.dash-sidebar-card--dark .dash-sidebar-pillar-toggle {
+    display: flex !important; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.07) !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+    border-radius: 12px !important; box-shadow: none !important;
+    color: rgba(243,238,232,0.92) !important;
+    font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: 0 !important;
+    padding: 12px 12px !important; margin: 0 !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-pillar-toggle::-webkit-details-marker { display: none; }
+.dash-sidebar-card--dark .dash-sidebar-pillar-toggle::before {
+    content: counter(efsPillar, decimal-leading-zero);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    min-width: 28px; height: 24px; border-radius: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.14); color: rgba(243,238,232,0.9);
+    transition: background .2s ease, color .2s ease;
+}
+.dash-sidebar-card--dark .dash-sidebar-pillar-toggle::after {
+    content: "›"; margin-left: auto; font-size: 20px; line-height: 1;
+    color: rgba(243,238,232,0.6); transition: transform .2s ease;
+}
+.dash-sidebar-card--dark .dash-sidebar-pillar-toggle:hover {
+    background: rgba(255,255,255,0.14) !important; color: #FFFFFF !important; box-shadow: none !important;
+}
+/* Open pillar: ivory row, coral number */
+.dash-sidebar-card--dark .dash-sidebar-pillar-card[open] > .dash-sidebar-pillar-toggle {
+    background: #F3EEE8 !important; color: #17645F !important; border-color: #F3EEE8 !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2) !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-pillar-card[open] > .dash-sidebar-pillar-toggle::before { background: #D94F2B; color: #FFFFFF; }
+.dash-sidebar-card--dark .dash-sidebar-pillar-card[open] > .dash-sidebar-pillar-toggle::after { transform: rotate(90deg); color: #17645F; }
+
+/* Sub-domains inside an open pillar */
+.dash-sidebar-card--dark .dash-sidebar-subdomain-group { padding: 6px 0 2px !important; display: flex; flex-direction: column; gap: 6px; }
+.dash-sidebar-card--dark .dash-sidebar-subdomain-card {
+    background: rgba(0,0,0,0.12) !important; border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 12px !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-subdomain-toggle {
+    display: flex !important; align-items: center; justify-content: space-between;
+    background: transparent !important; border-left: 0 !important;
+    color: rgba(243,238,232,0.88) !important;
+    font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0 !important;
+    padding: 10px 12px !important; border-radius: 12px !important; list-style: none;
+}
+.dash-sidebar-card--dark .dash-sidebar-subdomain-toggle::-webkit-details-marker { display: none; }
+.dash-sidebar-card--dark .dash-sidebar-subdomain-toggle::after {
+    content: "›"; font-size: 18px; line-height: 1; color: rgba(243,238,232,0.5); transition: transform .2s ease;
+}
+.dash-sidebar-card--dark .dash-sidebar-subdomain-card[open] > .dash-sidebar-subdomain-toggle::after { transform: rotate(90deg); }
+.dash-sidebar-card--dark .dash-sidebar-subdomain-toggle:hover { background: rgba(255,255,255,0.10) !important; color: #FFFFFF !important; }
+
+/* Indicator buttons */
+.dash-sidebar-card--dark .dash-sidebar-subtab-group {
+    margin-left: 14px !important; border-left: 2px solid rgba(255,255,255,0.16) !important;
+    padding: 2px 0 8px 0 !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn {
+    width: calc(100% - 18px) !important; margin: 2px 8px 2px 10px !important;
+    background: transparent !important; border-radius: 10px !important;
+    border-left: 3px solid transparent !important;
+    color: rgba(243,238,232,0.85) !important; font-size: 13px !important; padding: 8px 12px !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.12) !important; border-left-color: rgba(255,104,69,0.7) !important; color: #FFFFFF !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn.active,
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn:focus {
+    background: #F3EEE8 !important; color: #17645F !important;
+    border-left-color: #FF6845 !important; font-weight: 700 !important;
+}
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn:disabled,
+.dash-sidebar-card--dark .dash-sidebar-subtab-btn[disabled] { color: rgba(243,238,232,0.6) !important; }
+
+/* =====================================================================
+   Inner pages: sub-domain dropdown + sub-view switch bar (Dec 2026)
+   ===================================================================== */
+/* Sub-domain dropdown at the top: clean card, teal title-style value */
+.efs-subdomain-select-card {
+    border: 1px solid #E7DFD5 !important; border-radius: 16px !important;
+    box-shadow: 0 6px 20px rgba(15,74,70,0.06) !important; padding: 4px 8px !important;
+}
+.efs-subdomain-select-card .Select-control {
+    border: 0 !important; background: transparent !important; box-shadow: none !important; height: 48px;
+}
+.efs-subdomain-select-card .Select-value,
+.efs-subdomain-select-card .Select-placeholder { line-height: 48px !important; }
+.efs-subdomain-select-card .Select-value-label {
+    color: #17645F !important; font-size: 20px; font-weight: 700; letter-spacing: -0.01em;
+}
+.efs-subdomain-select-card .Select-arrow { border-top-color: #17645F !important; border-width: 7px 7px 0 !important; }
+.efs-subdomain-select-card .Select-menu-outer {
+    border-radius: 14px !important; margin-top: 6px; border: 1px solid #E7DFD5 !important;
+    box-shadow: 0 16px 40px rgba(15,74,70,0.18) !important; overflow: hidden;
+}
+
+/* Wrapper card around the switch bar: drop the old white box */
+.card-header:has(> .dash-subview-tab-group) {
+    background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important;
+}
+/* Switch bar: boxy segmented control, deep teal selected, coral accent */
+.dash-subview-tab-group {
+    gap: 6px; padding: 6px;
+    background: rgba(23,100,95,0.07); border: 1px solid rgba(23,100,95,0.10);
+    border-radius: 16px;
+}
+.dash-subview-tab-active,
+.dash-subview-tab-inactive {
+    border-radius: 12px; font-size: 15px; padding: 13px 18px;
+    transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease;
+}
+.dash-subview-tab-active {
+    position: relative;
+    background: #17645F; color: #FFFFFF; font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15,74,70,0.25);
+    animation: efsTabIn .3s ease;
+}
+.dash-subview-tab-active::after {
+    content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+    width: 22px; height: 3px; border-radius: 2px; background: #FF6845;
+}
+.dash-subview-tab-inactive { background: transparent; color: #17645F; font-weight: 600; }
+.dash-subview-tab-inactive:hover { background: rgba(23,100,95,0.10); }
+.dash-subview-tab-inactive:active { transform: scale(0.98); }
+.dash-subview-tab-active:focus-visible,
+.dash-subview-tab-inactive:focus-visible { outline: 2px solid #FF6845; outline-offset: 2px; }
+/* Panel only as tall as its content (scrolls when longer than the map) */
+.efs-map-panel { bottom: auto !important; max-height: calc(100% - 32px); }
+
+/* =====================================================================
+   Chat assistant button: Android-style robot head in our colours.
+   Hover: both eyes blink + greeting bubble pops up. (chatbot_ui.py)
+   ===================================================================== */
+#chatbot-toggle-btn.efs-bot-btn {
+    display: flex; align-items: center; justify-content: center; overflow: visible;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg, #17645F 0%, #0F4A46 100%) !important;
+    border: 1px solid rgba(255,255,255,0.18) !important;
+    box-shadow: 0 10px 26px rgba(15,74,70,0.35), inset 0 1px 0 rgba(255,255,255,0.2) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+#chatbot-toggle-btn.efs-bot-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15,74,70,0.4), 0 0 0 4px rgba(255,104,69,0.25) !important;
+}
+#chatbot-toggle-btn.efs-bot-btn:focus-visible { outline: 2px solid #FF6845; outline-offset: 3px; }
+
+/* Round ivory face with two slanted pill eyes looking up-right */
+.efs-bot-head {
+    position: relative; display: block;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F3EEE8 60%, #E7DFD5 100%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    pointer-events: none;
+    transition: transform .25s ease;
+}
+.efs-bot-eye {
+    position: absolute; top: 9px; width: 6px; height: 12px;
+    border-radius: 4px; background: #0F4A46;
+    transform: rotate(-28deg);
+    transition: top .25s ease, left .25s ease;
+}
+.efs-bot-eye:first-child { left: 15px; }
+.efs-bot-eye:last-child  { left: 25px; top: 7px; }
+/* Hover: face tilts a little and both eyes blink twice */
+#chatbot-toggle-btn.efs-bot-btn:hover .efs-bot-head { transform: rotate(-6deg) scale(1.04); }
+#chatbot-toggle-btn.efs-bot-btn:hover .efs-bot-eye { animation: efsBotBlink .7s ease-in-out 2; }
+@keyframes efsBotBlink {
+    0%, 40%, 100% { transform: rotate(-28deg) scaleY(1); }
+    20% { transform: rotate(-28deg) scaleY(0.1); }
+}
+
+/* Greeting bubble to the right of the button */
+.efs-bot-bubble {
+    position: absolute; left: calc(100% + 14px); bottom: 4px;
+    width: 250px; padding: 12px 14px; border-radius: 14px;
+    display: flex; flex-direction: column; gap: 4px; text-align: left;
+    background: #F3EEE8; color: #1C2B2A; border: 1px solid #E7DFD5;
+    border-left: 3px solid #FF6845;
+    font-size: 13px; font-weight: 400; line-height: 1.45; white-space: normal;
+    box-shadow: 0 14px 32px rgba(15,74,70,0.22);
+    opacity: 0; transform: translateX(-8px) scale(0.96); transform-origin: left bottom;
+    pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.efs-bot-bubble strong { color: #17645F; font-size: 14px; font-weight: 700; }
+.efs-bot-bubble::before {
+    content: ""; position: absolute; left: -7px; bottom: 18px;
+    width: 12px; height: 12px; background: #F3EEE8;
+    border-left: 1px solid #E7DFD5; border-bottom: 1px solid #E7DFD5;
+    transform: rotate(45deg);
+}
+#chatbot-toggle-btn.efs-bot-btn:hover .efs-bot-bubble { opacity: 1; transform: translateX(0) scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+    #chatbot-toggle-btn.efs-bot-btn:hover .efs-bot-eye { animation: none; }
+    .efs-bot-bubble { transition: none; }
+}
+/* Some map pages set inline z-index / width on their panel and map; keep the panel on top */
+.efs-map-page { width: 100% !important; }
+.efs-map-area { z-index: 0 !important; }
+.efs-map-panel { z-index: 5 !important; }
+.efs-map-panel { min-width: 0 !important; flex: none !important; }
+
+/* =====================================================================
+   Inner pages theme (Dec 2026): applies inside .efs-inner (the content
+   column of every pillar page, app.py render_pillar_page). Map panels
+   (.efs-map-panel) and the sub-domain dropdown card keep their own look.
+   ===================================================================== */
+
+/* Section cards: white, soft border, rounded */
+.efs-inner .card:not(.efs-map-panel *):not(.efs-subdomain-select-card) {
+    background: #FFFFFF !important;
+    border: 1px solid #E7DFD5 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 24px rgba(15,74,70,0.06) !important;
+}
+/* Cards inside cards (KPI tiles, chart tiles): warm ivory tiles that lift on hover */
+.efs-inner .card .card:not(.efs-map-panel *) {
+    background: #FBF8F4 !important;
+    border: 1px solid #EFE7DD !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.efs-inner .card .card:not(.efs-map-panel *):hover {
+    transform: translateY(-2px);
+    border-color: rgba(23,100,95,0.35) !important;
+    box-shadow: 0 10px 24px rgba(15,74,70,0.10) !important;
+}
+
+/* Section header bars: from flat teal to a clean title with the coral bar */
+.efs-inner .card > .card-header:not(:has(> .dash-subview-tab-group)) {
+    background: transparent !important;
+    border-bottom: 1px solid #EFE7DD !important;
+    border-radius: 18px 18px 0 0 !important;
+    padding: 18px 22px 14px !important;
+}
+.efs-inner .card > .card-header h4,
+.efs-inner .card > .card-header h5 {
+    display: flex; align-items: center; gap: 10px;
+    color: #17645F !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.01em;
+}
+.efs-inner .card > .card-header h4::before,
+.efs-inner .card > .card-header h5::before {
+    content: ""; width: 22px; height: 3px; border-radius: 2px; background: #FF6845; flex-shrink: 0;
+}
+.efs-inner .card-body { background: transparent !important; }
+
+/* Page intro headings */
+.efs-inner h2:not(.efs-map-title) { color: #17645F !important; letter-spacing: -0.01em; }
+
+/* Fold-out pillar bars (Resilience page) */
+.efs-inner [id^="resilience-indicator-pillar-toggle-"] {
+    background: #F3EEE8 !important; color: #17645F !important;
+    border-radius: 12px !important; padding: 14px 16px !important;
+    box-shadow: inset 3px 0 0 #FF6845; transition: background .2s ease;
+}
+.efs-inner [id^="resilience-indicator-pillar-toggle-"]:hover { background: #EDE4D8 !important; }
+
+/* Info (i) buttons: teal instead of magenta */
+.efs-inner button[id*="info"] { color: #17645F !important; opacity: .75; transition: opacity .2s ease, color .2s ease; }
+.efs-inner button[id*="info"]:hover { color: #D94F2B !important; opacity: 1; }
+
+/* Tables (Policies database etc.) */
+.efs-inner .dash-table-container { border: 1px solid #E7DFD5; border-radius: 14px; overflow: hidden; }
+.efs-inner .dash-spreadsheet-inner th.dash-header {
+    background: #17645F !important; color: #FFFFFF !important;
+    font-weight: 600 !important; border-color: rgba(255,255,255,0.15) !important;
+}
+.efs-inner .dash-spreadsheet-inner th.dash-filter,
+.efs-inner .dash-spreadsheet-inner th.dash-filter input { background: #F3EEE8 !important; }
+.efs-inner .dash-spreadsheet-inner td { border-color: #EFE7DD !important; }
+.efs-inner .dash-spreadsheet-inner tr:hover td { background: #FBF8F4 !important; }
+
+/* Dropdowns, radios, checkboxes */
+.efs-inner .Select-control:not(.efs-subdomain-select-card *):not(.efs-map-panel #climate-indicator-select *) {
+    border-radius: 12px !important; border-color: #DDD5CB !important;
+}
+.efs-inner .is-focused:not(.is-open) > .Select-control:not(.efs-subdomain-select-card *),
+.efs-inner .is-open > .Select-control:not(.efs-subdomain-select-card *) {
+    border-color: #17645F !important; box-shadow: 0 0 0 3px rgba(23,100,95,0.15) !important;
+}
+.efs-inner .Select-menu-outer:not(.efs-subdomain-select-card *) {
+    border-radius: 12px !important; border-color: #E7DFD5 !important; margin-top: 4px;
+    box-shadow: 0 12px 30px rgba(15,74,70,0.15) !important;
+}
+.efs-inner input[type=radio], .efs-inner input[type=checkbox] { accent-color: #17645F; }
+
+/* Sliders */
+.efs-inner .rc-slider-track { background-color: #17645F !important; }
+.efs-inner .rc-slider-handle { border-color: #FF6845 !important; background: #FFFFFF !important; }
+.efs-inner .rc-slider-handle:hover,
+.efs-inner .rc-slider-handle:focus { box-shadow: 0 0 0 5px rgba(255,104,69,0.2) !important; }
+.efs-inner .rc-slider-dot-active { border-color: #17645F !important; }
+
+/* Outline button groups (walk / bus / car on the vendor maps) */
+.efs-inner .btn-outline-primary {
+    color: #17645F !important; border-color: #17645F !important; background: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+.efs-inner .btn-group > .btn-outline-primary { margin: 0 3px; }
+.efs-inner .btn-outline-primary:hover { background: rgba(23,100,95,0.08) !important; }
+.efs-inner .btn-outline-primary.active,
+.efs-inner .btn-outline-primary:active { background: #17645F !important; color: #FFFFFF !important; }
+
+/* Small in-card tab buttons (EMDAT disasters) */
+.efs-inner .emdat-tab-active,
+.efs-inner .emdat-tab-inactive {
+    border: 0 !important; border-radius: 10px !important; padding: 8px 16px !important;
+    font-weight: 600; transition: background .2s ease, color .2s ease;
+}
+.efs-inner .emdat-tab-active { background: #17645F !important; color: #FFFFFF !important; }
+.efs-inner .emdat-tab-inactive { background: rgba(23,100,95,0.08) !important; color: #17645F !important; }
+
+/* Coming soon empty state */
+.efs-coming-soon {
+    margin: 24px auto; max-width: 520px; width: 100%; align-self: flex-start;
+    padding: 48px 40px; text-align: center;
+    background: #FFFFFF; border: 1px solid #E7DFD5; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15,74,70,0.06);
+}
+.efs-coming-soon-icon {
+    width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    background: #F3EEE8; box-shadow: inset 0 0 0 1px #E7DFD5;
+}
+.efs-coming-soon h3 { color: #17645F; font-size: 24px; font-weight: 700; margin: 0 0 8px; }
+.efs-coming-soon h3::after {
+    content: ""; display: block; width: 28px; height: 3px; border-radius: 2px;
+    background: #FF6845; margin: 12px auto 0;
+}
+.efs-coming-soon p { color: #5E6B69; font-size: 15px; line-height: 1.55; margin: 14px 0 0; }
+/* Plain section titles (Addis Nutritional Status) get the coral bar too */
+.efs-section-title::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: #FF6845; flex-shrink: 0; }
+
+/* ===== Inner pages: chart-card titles, control labels, scrollbars ===== */
+/* Chart titles sitting next to a "?" help button (Environmental Impacts, Production, etc.) */
+.efs-inner .card-body > div:has([id*="-help"]) > h4 {
+    display: flex; align-items: center; gap: 10px;
+    color: #17645F !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.01em;
+}
+.efs-inner .card-body > div:has([id*="-help"]) > h4::before {
+    content: ""; width: 22px; height: 3px; border-radius: 2px; background: #FF6845; flex-shrink: 0;
+}
+/* Filter / control labels ("Food group", "Emissions boundary") */
+.efs-inner .card-body h6 {
+    color: #17645F !important; text-transform: uppercase; letter-spacing: 0.06em;
+    font-size: 12px !important; font-weight: 700 !important;
+}
+/* Thin themed scrollbars instead of the chunky grey ones */
+.efs-inner, .efs-inner * { scrollbar-width: thin; scrollbar-color: rgba(23,100,95,0.35) transparent; }
+.efs-inner ::-webkit-scrollbar { width: 8px; height: 8px; }
+.efs-inner ::-webkit-scrollbar-track { background: transparent; }
+.efs-inner ::-webkit-scrollbar-thumb { background: rgba(23,100,95,0.30); border-radius: 8px; }
+.efs-inner ::-webkit-scrollbar-thumb:hover { background: rgba(23,100,95,0.55); }
+
+/* =====================================================================
+   PHONE LAYOUT (≤ 768px)
+   ===================================================================== */
+.efs-mobile-menu-btn, .efs-mobile-backdrop { display: none; }
+
+@media (max-width: 768px) {
+    /* Let the whole page scroll on phones (not an inner box), so the address bar can hide */
+    div:has(> #tab-content) { height: auto !important; min-height: 100vh; overflow: visible !important; }
+    #tab-content { overflow: visible !important; flex: none !important; }
+
+    /* ---- Home: search + city stacked instead of overlapping ---- */
+    .efs-home-hero > .efs-home-topbar { height: auto !important; padding: 14px 14px 0; }
+    .efs-home-topbar > div { display: flex !important; flex-direction: column; gap: 10px; position: static !important; }
+    .efs-home-topbar > div > div:first-child,
+    .efs-home-topbar > div > div:last-child {
+        position: static !important; left: auto !important; right: auto !important; top: auto !important;
+        transform: none !important; width: 100% !important;
+    }
+    .efs-home-topbar > div > div:last-child > *:last-child { flex: 1 1 auto; min-width: 0; }
+    .efs-home-hero h1 { font-size: 26px !important; line-height: 1.15 !important; margin-top: 18px !important; }
+    .efs-home-hero p { font-size: 14px !important; padding: 0 16px; }
+    .efs-home-hero .dash-hero-tab-bar { margin: 0 12px !important; }
+    .efs-home-hero .dash-hero-tab-btn, .efs-home-hero .dash-hero-tab-btn--active {
+        font-size: 15px !important; padding: 12px 14px !important;
+    }
+    .efs-home-panel { padding: 20px 18px !important; margin-left: 12px !important; margin-right: 12px !important; }
+    .efs-home-panel > div:first-child { flex-direction: column; gap: 10px !important; }
+    .efs-home-panel > div:first-child > div:last-child { padding-left: 0 !important; }
+    .efs-home-panel h2 { font-size: 24px !important; }
+    .efs-home-panel [style*="display: flex"] { flex-wrap: wrap; }
+
+    /* ---- Inner pages: sidebar becomes a slide-in menu ---- */
+    .efs-page { display: block !important; height: auto !important; overflow: visible !important; width: 100% !important; }
+    .efs-side-wrap {
+        position: fixed !important; top: 0; left: 0; bottom: 0; z-index: 1200;
+        width: 290px !important; max-width: 86vw !important; min-width: 0 !important; height: 100% !important;
+        transform: translateX(-105%); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+        padding: 8px 0 8px 8px;
+    }
+    body.efs-menu-open .efs-side-wrap { transform: none; box-shadow: 12px 0 40px rgba(15,74,70,0.35); }
+    .efs-mobile-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 1150;
+        background: rgba(15,74,70,0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+        opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    }
+    body.efs-menu-open .efs-mobile-backdrop { opacity: 1; pointer-events: auto; }
+    .efs-mobile-menu-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        position: sticky; top: 10px; z-index: 40; margin: 10px 0 0 10px;
+        padding: 10px 16px; border: none; border-radius: 12px;
+        background: #17645F; color: #F3EEE8; font-size: 14px; font-weight: 700;
+        box-shadow: 0 6px 18px rgba(15,74,70,0.3);
+    }
+
+    /* ---- Inner pages: content full width, one column, normal scrolling ---- */
+    .efs-inner { height: auto !important; overflow: visible !important; padding: 10px !important; }
+    .efs-inner [style*="height: 100%"] { height: auto !important; }
+    .efs-inner [style*="overflow: hidden"],
+    .efs-inner [style*="overflow-y: scroll"],
+    .efs-inner [style*="overflow-y: auto"]:not(.dash-spreadsheet-container *) { overflow: visible !important; max-height: none !important; }
+    .efs-inner [id*="pillar-subview-container"] { display: block !important; }
+    .efs-inner div[style*="display: flex"]:not([style*="flex-direction: column"]) { flex-wrap: wrap !important; }
+    .efs-inner [style*="flex: 0 0 20%"], .efs-inner [style*="flex: 1 1 85%"], .efs-inner [style*="flex: 1 1 60%"],
+    .efs-inner [style*="flex: 0 0 40%"], .efs-inner [style*="width: 15%"], .efs-inner [style*="min-width: 40%"],
+    .efs-inner [style*="min-width: 250px"] {
+        flex: 1 1 100% !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+    }
+    .efs-inner .card > .card-header h4, .efs-inner .card > .card-header h5,
+    .efs-inner .card-body > div:has([id*="-help"]) > h4 { font-size: 17px !important; }
+    .efs-inner .card-body { padding: 12px !important; }
+    .efs-inner .js-plotly-plot, .efs-inner .dash-graph { max-width: 100%; }
+    /* Wide tables scroll sideways inside their card instead of stretching the page */
+    .efs-inner .dash-table-container { overflow-x: auto !important; max-width: 100%; }
+
+    /* ---- Map pages: map on top, controls underneath ---- */
+    .efs-map-page { margin-top: 6px; border-radius: 16px; }
+    .efs-map-area { height: 55vh !important; border-radius: 16px; overflow: hidden; }
+    .efs-map-panel { margin: 12px 0 !important; max-height: none !important; transform: none !important; }
+    .efs-map-panel-toggle, .efs-map-panel-open { display: none !important; }
+
+    /* ---- Chat robot: smaller, panel fits the screen ---- */
+    #chatbot-widget-wrapper { left: 12px !important; bottom: 12px !important; }
+    #chatbot-panel { width: calc(100vw - 24px) !important; }
+    .efs-bot-bubble { display: none !important; }
+    body.efs-menu-open #chatbot-widget-wrapper { display: none; }
+}

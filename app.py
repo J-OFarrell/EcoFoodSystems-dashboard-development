@@ -1245,6 +1245,16 @@ def _render_subdomain_hub_layout(selected_city, section_title):
     ], style={'width': '100%', 'height': '100%', 'overflowY': 'auto'})
 
 
+def _coming_soon_block():
+    """Empty state for sub-domains without data yet (styles: .efs-coming-soon in style.css)."""
+    return html.Div([
+        html.Div("⏳", className="efs-coming-soon-icon"),
+        html.H3("Coming soon"),
+        html.P("We're still collecting and checking the data for this topic. "
+               "It will appear here once it's ready."),
+    ], className="efs-coming-soon")
+
+
 def _resolve_subdomain_layout(route_city, subdomain_key):
     # Check if subdomain is marked as coming soon
     if _is_subdomain_coming_soon(route_city, subdomain_key):
@@ -1296,7 +1306,7 @@ def _resolve_subdomain_layout(route_city, subdomain_key):
             return hanoi_nutritional_status_tab()
         if subdomain_key == 'dietary-intake':
             return hanoi_dietary_intake_tab()
-        return html.Div('Coming soon', style={'padding': '20px'})
+        return _coming_soon_block()
 
     # Addis
     if subdomain_key == 'environment-climate-change':
@@ -1337,7 +1347,7 @@ def _resolve_subdomain_layout(route_city, subdomain_key):
         return addis_noncommunicable_diseases_tab()
     if subdomain_key == 'nutrional-status':
         return addis_nutrional_status_tab()
-    return html.Div('Coming soon', style={'padding': '20px'})
+    return _coming_soon_block()
 
 
 # Sub-domain content functions each embed their own hidden city_selector() for
@@ -1389,7 +1399,12 @@ def render_pillar_page(route_city, pillar_title, subdomain_key=None):
     return html.Div([
         city_selector(selected_city=route_city, visible=False),
 
-        html.Div([sidebar_local], style={
+        # Phone-only: "Menu" button + dimmed backdrop for the slide-in sidebar
+        # (hidden on desktop; toggled by assets/efs_mobile.js).
+        html.Button("☰  Menu", className="efs-mobile-menu-btn", n_clicks=0),
+        html.Div(className="efs-mobile-backdrop"),
+
+        html.Div([sidebar_local], className="efs-side-wrap", style={
             "flex": "0 0 clamp(220px, 16vw, 280px)",
             "minWidth": "220px",
             "maxWidth": "280px",
@@ -1411,6 +1426,7 @@ def render_pillar_page(route_city, pillar_title, subdomain_key=None):
                     clearable=False,
                     style={'fontSize': 'clamp(0.8em, 1em, 1.4em)', 'width': '100%'}
                 ),
+                className='efs-subdomain-select-card',
                 style={
                     "padding": "6px", "marginBottom": "16px",
                     "boxShadow": "0 2px 12px rgba(0,0,0,0.08)",
@@ -1429,14 +1445,14 @@ def render_pillar_page(route_city, pillar_title, subdomain_key=None):
                     "overflow": "hidden",
                 }
             ),
-        ], style={
+        ], className="efs-inner", style={
             "flex": "1 1 0%", "height": "100%", "minHeight": 0,
             "minWidth": 0,
             "display": "flex", "flexDirection": "column",
             "backgroundColor": "#FFFFFF", "padding": "10px",
             "overflow": "hidden", "boxSizing": "border-box",
         }),
-    ], style={
+    ], className="efs-page", style={
         "display": "flex", "width": "100vw", "height": "100%", "minHeight": 0,
         "overflow": "hidden", "backgroundColor": "#F8FAF8",
     })

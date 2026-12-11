@@ -57,10 +57,22 @@ def chatbot_widget():
         dcc.Interval(id="chatbot-quota-tick", interval=15 * 1000, n_intervals=0),
 
         html.Button(
-            "\U0001F4AC",
+            [
+                # Robot head drawn in CSS (.efs-bot-* in assets/style.css) so the
+                # eyes can blink and the greeting can pop up on hover.
+                html.Span([
+                    html.Span(className="efs-bot-eye"),
+                    html.Span(className="efs-bot-eye"),
+                ], className="efs-bot-head"),
+                html.Span([
+                    html.Strong("Hi, I'm your dashboard assistant!"),
+                    html.Span("I'm here to help you explore the indicators, maps and data. Click to ask me anything."),
+                ], className="efs-bot-bubble"),
+            ],
             id="chatbot-toggle-btn",
             n_clicks=0,
             title="Dashboard Assistant",
+            className="efs-bot-btn",
             style={
                 "position": "absolute",
                 "bottom": "0",
